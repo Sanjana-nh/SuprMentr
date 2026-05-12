@@ -1,0 +1,143 @@
+/* ==============================
+   1. GLOBAL STYLES (Day 2-3 review)
+   ============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Good practice for spacing */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ==============================
+   2. HERO FLEXBOX CONTAINER
+   ============================== */
+.hero {
+    /* ACTIVATE FLEXBOX */
+    display: flex;
+    
+    /* DESKTOP LAYOUT: Horizontal row */
+    flex-direction: row;
+    
+    /* Centering items vertically */
+    align-items: center; 
+    
+    /* Spacing items horizontally */
+    justify-content: space-between; 
+    
+    /* Making it almost full screen height */
+    min-height: 90vh; 
+    
+    /* Spacing inside the container */
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto; /* Centering the container itself */
+}
+
+/* ==============================
+   3. ELEMENT STYLING
+   ============================== */
+
+/* Hero Content (Text) */
+.hero-content {
+    flex: 1; /* Take up roughly half the width */
+    padding-right: 40px; /* Space between text and image */
+}
+
+.hero-content h1 {
+    font-size: 4rem; /* Large size for desktop */
+    color: #1a73e8;
+    margin-bottom: 10px;
+}
+
+.hero-content h2 {
+    font-size: 1.8rem;
+    color: #5f6368;
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    max-width: 600px; /* Prevents text from becoming too long on wide screens */
+}
+
+/* Call to Action Button */
+.cta-button {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #1a73e8;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #1557b0;
+}
+
+/* Hero Image Container */
+.hero-image {
+    flex: 1; /* Take up roughly half the width */
+    text-align: center; /* Center image within its flex item */
+}
+
+.hero-image img {
+    /* Crucial for responsive images */
+    max-width: 100%; /* Image won't exceed its container width */
+    height: auto;    /* Maintain aspect ratio */
+    
+    /* Aesthetic styling from previous assignments */
+    max-height: 400px; /* Don't get *too* large on desktop */
+    border-radius: 20px; /* Optional rounded corners */
+    border: 10px solid white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* ==============================
+   4. RESPONSIVE MEDIA QUERY
+   This activates ONLY when screen is narrow.
+   ============================== */
+
+/* Common breakpoint for tablets and phones: 768px */
+@media (max-width: 768px) {
+    
+    .hero {
+        /* MOBILE LAYOUT: Stack vertically! */
+        flex-direction: column-reverse; /* Reverses order: Text on bottom, Image on top */
+        
+        text-align: center; /* Center all text */
+        padding: 20px;
+        min-height: auto; /* Let the content determine height on mobile */
+    }
+    
+    .hero-content {
+        padding-right: 0; /* Remove right padding needed for desktop */
+        margin-top: 30px; /* Add space below image */
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem; /* Shrink font size for mobile screens */
+    }
+    
+    .hero-content h2 {
+        font-size: 1.4rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+        margin: 0 auto 20px auto; /* Center paragraph and add bottom margin */
+    }
+    
+    .hero-image img {
+        max-height: 300px; /* Make image slightly smaller on mobile */
+    }
+}

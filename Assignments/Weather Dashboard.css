@@ -1,0 +1,80 @@
+/* ==============================
+   1. GLOBAL & LAYOUT
+   ============================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    padding: 30px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+.search {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    flex-grow: 1;
+}
+
+button {
+    padding: 10px 15px;
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1557b0;
+}
+
+/* ==============================
+   2. STATE HANDLING (CORE)
+   ============================== */
+.state {
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none; /* Crucial for hiding states */
+}
+
+/* Error styling */
+#error p {
+    color: #d93025; /* Red color for errors */
+    font-weight: bold;
+}
+
+/* ==============================
+   3. WEATHER DISPLAY
+   ============================== */
+#weather p {
+    margin: 5px 0;
+}
+
+#temperature {
+    font-size: 2rem;
+    font-weight: bold;
+}

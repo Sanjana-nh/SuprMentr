@@ -1,0 +1,117 @@
+/* ==============================
+   1. GLOBAL & LAYOUT
+   ============================== */
+.App {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+  color: #333;
+}
+
+.App-header {
+  background-color: #1a73e8; /* Professional blue from previous assignments */
+  padding: 30px;
+  color: white;
+}
+
+.App-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+.App-header p {
+  margin: 10px 0 0;
+  font-size: 1.1rem;
+}
+
+/* ==============================
+   2. MOOD SELECTION AREA
+   ============================== */
+.mood-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.mood-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap; /* Wraps buttons on small screens */
+  margin-bottom: 40px;
+}
+
+/* ==============================
+   3. MOOD BUTTON STYLES
+   ============================== */
+.mood-button {
+  background-color: white;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  padding: 15px 25px;
+  cursor: pointer;
+  transition: all 0.3s ease; /* Smooth transition for hover and selected states */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.mood-button:hover {
+  border-color: #1a73e8; /* Blue border on hover */
+  transform: translateY(-3px); /* Sublte lift effect */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Selected Mood State --- */
+.mood-button.selected {
+  background-color: #e8f0fe; /* Light blue background */
+  border-color: #1a73e8; /* Strong blue border */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.mood-emoji {
+  font-size: 3rem;
+  margin-bottom: 5px;
+}
+
+.mood-name {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #555;
+}
+
+.mood-button.selected .mood-name {
+  color: #1a73e8; /* Make name blue when selected */
+}
+
+/* ==============================
+   4. MOOD DETAILS & PROMPT
+   ============================== */
+.mood-details, .mood-prompt {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+}
+
+.selected-mood-name {
+  color: #1a73e8;
+  font-weight: bold;
+}
+
+.mood-description {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #666;
+  max-width: 600px;
+  margin: 15px auto 0;
+}
+
+.mood-prompt p {
+  font-size: 1.2rem;
+  color: #888;
+}

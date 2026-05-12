@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIET Educational Supplies - Product Listing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>BIET Educational Supplies</h1>
+    <p>Empowering learning, one product at a time.</p>
+</header>
+
+<main>
+    <section class="filters">
+        <h2>Filters</h2>
+        <form id="filterForm">
+            <div class="filter-group category-filters">
+                <h3>Category</h3>
+                <label><input type="checkbox" name="category" value="Electronics"> Electronics</label>
+                <label><input type="checkbox" name="category" value="Books"> Books</label>
+                <label><input type="checkbox" name="category" value="Office Supplies"> Office Supplies</label>
+                <label><input type="checkbox" name="category" value="Clothing"> Clothing</label>
+            </div>
+
+            <div class="filter-group price-filters">
+                <h3>Price Range</h3>
+                <label for="minPrice">Min ($):</label>
+                <input type="number" id="minPrice" name="minPrice" min="0" step="5">
+                <label for="maxPrice">Max ($):</label>
+                <input type="number" id="maxPrice" name="maxPrice" min="0" step="5">
+            </div>
+
+            <div class="filter-group rating-filters">
+                <h3>Minimum Rating</h3>
+                <select id="minRating" name="minRating">
+                    <option value="">Any</option>
+                    <option value="4">4+ Stars</option>
+                    <option value="3">3+ Stars</option>
+                    <option value="2">2+ Stars</option>
+                    <option value="1">1+ Star</option>
+                </select>
+            </div>
+
+            <button type="button" id="clearFilters">Clear Filters</button>
+        </form>
+    </section>
+
+    <section class="product-listing">
+        <h2>Products</h2>
+        <div id="productList" class="product-grid">
+            </div>
+        <p id="noResults" class="hidden">No products found matching your filters. Try adjusting them or clearing filters.</p>
+    </section>
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

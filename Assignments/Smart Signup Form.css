@@ -1,0 +1,212 @@
+/* ==============================
+   1. GLOBAL & LAYOUT
+   ============================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 450px;
+    padding: 30px;
+}
+
+/* ==============================
+   2. FORM ELEMENT STYLES
+   ============================== */
+.form h2 {
+    text-align: center;
+    margin-bottom: 5px;
+    color: #1a73e8; /* Blue accent */
+}
+
+.form p {
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.form-control {
+    margin-bottom: 15px;
+    position: relative; /* Needed for positioning feedback messages */
+}
+
+.form-control label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-control input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-control input:focus {
+    outline: none;
+    border-color: #1a73e8; /* Blue focus border */
+}
+
+/* Validation message text style */
+.form-control small {
+    position: absolute;
+    bottom: -18px; /* Positioned below the input */
+    left: 2px;
+    font-size: 0.75rem;
+    visibility: hidden; /* Hidden by default */
+    white-space: nowrap; /* Prevent text wrapping */
+}
+
+/* Password strength bar container */
+.strength-bar-container {
+    height: 5px;
+    background-color: #eee;
+    border-radius: 2px;
+    margin-top: 5px;
+    overflow: hidden;
+    width: 100%;
+}
+
+/* Password strength bar */
+.strength-bar {
+    height: 100%;
+    width: 0%; /* Initial width 0% */
+    background-color: #ddd; /* Initial gray color */
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+/* Password criteria checklist */
+.criteria-list {
+    list-style: none;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.criterion {
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    color: #777;
+    transition: color 0.3s;
+}
+
+/* Icons for criteria (pseudo-elements) */
+.criterion::before {
+    content: '\2717'; /* Ex icon */
+    margin-right: 8px;
+    color: #e74c3c; /* Red color for unmet */
+    font-weight: bold;
+}
+
+.criterion.met {
+    color: #2ecc71; /* Green text for met */
+}
+
+.criterion.met::before {
+    content: '\2713'; /* Check icon */
+    color: #2ecc71; /* Green color for met */
+}
+
+/* Submit Button */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #1557b0;
+}
+
+/* ==============================
+   3. MESSAGE BOXES & UTILITY
+   ============================== */
+.success-box, .error-box {
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.success-box {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.error-box {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ==============================
+   4. VALIDATION STATES (CORE)
+   ============================== */
+
+/* --- Error State --- */
+.form-control.error input {
+    border-color: #e74c3c; /* Red border on input */
+}
+
+.form-control.error small {
+    color: #e74c3c; /* Red color for error text */
+    visibility: visible; /* Show error text */
+}
+
+/* --- Success State --- */
+.form-control.success input {
+    border-color: #2ecc71; /* Green border on input */
+}
+
+.form-control.success small {
+    color: #2ecc71; /* Green color for success text */
+    visibility: visible; /* Show success text */
+}
+
+/* Specific feedback for password when focus is lost and weak */
+.form-control.password-control.error small {
+    visibility: visible;
+}

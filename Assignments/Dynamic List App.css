@@ -1,0 +1,140 @@
+/* ==============================
+   1. GLOBAL & LAYOUT
+   ============================== */
+.App {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+  color: #333;
+}
+
+.App-header {
+  background-color: #1a73e8; /* Blue accent color */
+  padding: 30px;
+  color: white;
+  text-align: center;
+}
+
+.App-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+.App-header p {
+  margin: 10px 0 0;
+  font-size: 1.1rem;
+}
+
+/* ==============================
+   2. LIST CONTAINER & INPUT
+   ============================== */
+.list-container {
+  max-width: 600px; /* Limits width on larger screens */
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.add-task {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.add-task input {
+  flex-grow: 1; /* Input field takes remaining space */
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.add-task input:focus {
+  outline: none;
+  border-color: #1a73e8; /* Blue focus border */
+}
+
+/* ==============================
+   3. BUTTON STYLES
+   ============================== */
+.add-btn, .delete-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+.add-btn {
+  background-color: #1a73e8;
+  color: white;
+}
+
+.add-btn:hover {
+  background-color: #1557b0; /* Darker blue on hover */
+}
+
+.add-btn:active, .delete-btn:active {
+  transform: translateY(1px); /* Sublte button press effect */
+}
+
+.delete-btn {
+  background-color: #d93025; /* Red color for deletion */
+  color: white;
+  padding: 8px 16px; /* Smaller delete button */
+  font-size: 0.9rem;
+}
+
+.delete-btn:hover {
+  background-color: #a51a1a; /* Darker red on hover */
+}
+
+/* ==============================
+   4. TASK LIST & ITEMS
+   ============================== */
+.task-list {
+  list-style: none;
+  padding: 0;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden; /* Prevents rounded corners on list items from leaking */
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between; /* Space text and button apart */
+  align-items: center; /* Center vertically within item */
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.2s;
+}
+
+.task-item:last-child {
+  border-bottom: none; /* No border on the last item */
+}
+
+.task-item:hover {
+  background-color: #f9f9f9; /* Light background on hover */
+}
+
+.task-text {
+  font-size: 1.1rem;
+  color: #555;
+  margin-right: 20px; /* Space before delete button */
+}
+
+/* ==============================
+   5. EMPTY MESSAGE
+   ============================== */
+.empty-message {
+  text-align: center;
+  color: #888;
+  margin-top: 40px;
+  font-style: italic;
+}
